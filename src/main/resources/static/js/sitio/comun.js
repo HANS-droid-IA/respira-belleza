@@ -21,7 +21,7 @@ export const AREA_IMG = { cirugia: '/img/web/area-cirugia.jpg', orl: '/img/web/a
  */
 const toSvg = (src) => src.replace(/\.jpg(\?.*)?$/, '.svg');
 const useFallback = (img) => {
-  if (!img.src || !/\/img\/web\/.*\.jpg/.test(img.src) || img.dataset.fellBack) return;
+  if (!img.src || !/\/img\/web\/(?!equipo\/).*\.jpg/.test(img.src) || img.dataset.fellBack) return;
   img.dataset.fellBack = '1';
   img.src = toSvg(img.getAttribute('src'));
 };
@@ -38,6 +38,13 @@ export function productImg(category = '') {
   if (c.includes('limpieza') || c.includes('bioseg')) return '/img/web/prod-spray.jpg';
   return '/img/web/prod-gota.jpg';
 }
+
+/**
+ * Foto del especialista: /img/web/equipo/<dr|dra>-<nombre>-<apellido>.jpg
+ * (p. ej. "Dra. Ana Vega" -> dra-ana-vega.jpg). Si no existe, se ven las iniciales.
+ */
+export const teamPhoto = (name = '') => `/img/web/equipo/${name.normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}.jpg`;
 
 /** Iniciales para el avatar. */
 export const initials = (name = '') => name.replace(/^(Dra?\.)\s*/i, '').split(/\s+/).slice(0, 2).map((w) => w[0] || '').join('').toUpperCase();

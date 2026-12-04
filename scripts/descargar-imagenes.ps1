@@ -7,7 +7,7 @@
 $ErrorActionPreference = 'Stop'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 $proyecto = Split-Path -Parent (Split-Path -Parent $MyInvocation.MyCommand.Path)
-$destino  = Join-Path $proyecto 'fotos-web\img\web'
+$destino  = Join-Path $proyecto 'src\main\resources\static\img\web'
 New-Item -ItemType Directory -Force -Path $destino | Out-Null
 New-Item -ItemType Directory -Force -Path (Join-Path $proyecto 'logs') | Out-Null
 $log = Join-Path $proyecto 'logs\descargar-imagenes.log'
@@ -18,7 +18,7 @@ $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like
 $fotos = @(
     @{ File = 'hero.jpg'; Url = 'https://cdn.pixabay.com/photo/2017/10/27/16/39/cavitacion-2894851_1280.jpg'; Desc = 'Portada: tratamiento facial con equipo' }
     @{ File = 'area-cirugia.jpg'; Url = 'https://cdn.pixabay.com/photo/2016/11/08/05/29/operation-1807543_1280.jpg'; Desc = 'Cirugia: equipo en sala de operaciones' }
-    @{ File = 'area-orl.jpg'; Url = 'https://images.pexels.com/photos/5206951/pexels-photo-5206951.jpeg?auto=compress&cs=tinysrgb&w=1280'; Desc = 'Otorrinolaringologia: examen con otoscopio' }
+    @{ File = 'area-orl.jpg'; Url = 'https://images.pexels.com/photos/5206951/pexels-photo-5206951.jpeg?auto=compress&cs=tinysrgb&w=1280&fm=jpg'; Desc = 'Otorrinolaringologia: examen con otoscopio' }
     @{ File = 'area-estetica.jpg'; Url = 'https://cdn.pixabay.com/photo/2024/05/10/10/21/woman-8752830_1280.jpg'; Desc = 'Medicina estetica: tratamiento facial' }
     @{ File = 'nosotros.jpg'; Url = 'https://cdn.pixabay.com/photo/2020/11/03/15/31/doctor-5710152_1280.jpg'; Desc = 'Nosotros: consulta medica' }
     @{ File = 'prod-crema.jpg'; Url = 'https://cdn.pixabay.com/photo/2013/10/11/16/46/cream-194116_1280.jpg'; Desc = 'Producto: crema dermocosmetica' }

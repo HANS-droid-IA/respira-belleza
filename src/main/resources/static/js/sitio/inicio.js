@@ -3,7 +3,7 @@
  * @description Página de inicio: cifras, tratamientos destacados, productos y equipo,
  * todo leído de PostgreSQL (AHOMcuenta) a través de /api/public.
  */
-import { api, esc, $, initials, clinicInfo, reveal } from './comun.js';
+import { api, esc, $, $$, initials, teamPhoto, clinicInfo, reveal } from './comun.js';
 import { treatmentCard, productCard } from './tarjetas.js';
 import { guideCard, wireGuides } from './visor.js';
 
@@ -43,8 +43,13 @@ async function products() {
 async function team() {
   const docs = await api('GET', '/public/team');
   $('#team').innerHTML = docs.map((d) => `<article class="card doc reveal">
-    <div class="avatar" aria-hidden="true">${esc(initials(d.full_name))}</div>
+    <div class="avatar avatar--photo">${esc(initials(d.full_name))}<img src="${esc(teamPhoto(d.full_name))}" alt="Foto de ${esc(d.full_name)}" width="320" height="320" loading="lazy" /></div>
     <h3>${esc(d.full_name)}</h3><p>${esc(d.specialty)}</p></article>`).join('');
+  // Sin foto disponible: se quita la imagen y quedan las iniciales.
+  $$('#team .avatar img').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0) img.remove();
+    else img.addEventListener('error', () => img.remove(), { once: true });
+  });
 }
 
 async function contact() {

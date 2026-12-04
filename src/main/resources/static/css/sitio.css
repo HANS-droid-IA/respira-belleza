@@ -176,6 +176,8 @@ input, select, textarea, button { font: inherit; color: inherit; }
 .avatar { width: 88px; height: 88px; border-radius: 50%; margin: 0 auto 14px; display: grid; place-items: center;
   font: 400 1.7rem var(--serif); color: #fff; background: linear-gradient(135deg, var(--brand), var(--brand-800)); box-shadow: 0 0 0 6px var(--brand-50); }
 .doc:nth-child(3n+2) .avatar { background: linear-gradient(135deg, var(--gold-600), #b9711b); box-shadow: 0 0 0 6px var(--gold-50); }
+.avatar--photo { position: relative; overflow: hidden; width: 132px; height: 132px; }
+.avatar--photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .doc h3 { margin-bottom: 4px; }
 .doc p { color: var(--muted); font-size: .9rem; margin: 0; }
 
