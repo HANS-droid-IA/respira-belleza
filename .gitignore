@@ -9,3 +9,4 @@ config/postgres-admin.txt
 config/java.txt
 .idea/
 *.iml
+app-run.log
