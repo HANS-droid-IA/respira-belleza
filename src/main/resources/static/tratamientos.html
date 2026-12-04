@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tratamientos y precios · Respira Belleza</title>
+  <meta name="description" content="Tratamientos de cirugía nasal, otorrinolaringología y medicina estética con duración, precio e indicaciones. Reserva en línea." />
+  <meta name="theme-color" content="#216e88" />
+  <meta property="og:title" content="Tratamientos y precios · Respira Belleza" />
+  <meta property="og:description" content="Tratamientos de cirugía nasal, otorrinolaringología y medicina estética con duración, precio e indicaciones. Reserva en línea." />
+  <meta property="og:image" content="/img/logo-color.png" />
+  <link rel="preload" href="/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="stylesheet" href="/css/sitio.css" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<!-- ═════════ Cabecera común de la página web ═════════ -->
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/" aria-label="Respira Belleza · Inicio"><img src="/img/logo-color.png" alt="Respira Belleza · Rinoplastia &amp; Otorrinolaringología" width="160" height="48" /></a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/tratamientos" class="is-active" aria-current="page">Tratamientos</a>
+      <a href="/productos">Productos</a>
+      <a href="/recursos">Guías</a>
+      <a href="/#equipo">Equipo</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <div class="site-actions">
+      <a class="staff" href="/intranet/" title="Acceso para el personal de la clínica">Intranet</a>
+      <a class="btn btn--line btn--sm" href="/mi-cuenta" data-account-link>Mi cuenta</a>
+      <a class="btn btn--gold btn--sm" href="/mi-cuenta#reservar">Reservar cita</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Tratamientos</span>
+    <h1>Tratamientos y precios</h1>
+    <p class="lead">Precios y duración tomados directamente de la agenda de la clínica. Elige uno y resérvalo en línea.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrar por área">
+      <button class="is-active" data-area="" role="tab">Todos</button>
+      <button data-area="cirugia" role="tab">Cirugía nasal</button>
+      <button data-area="orl" role="tab">Otorrinolaringología</button>
+      <button data-area="estetica" role="tab">Medicina estética</button>
+      <input class="search" id="q" type="search" placeholder="Buscar tratamiento…" aria-label="Buscar tratamiento" />
+    </div>
+    <div class="grid grid--3" id="list"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    <p class="small muted center" id="policy"></p>
+  </div>
+</section>
+</main>
+
+<!-- ═════════ Pie común ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="/img/logo-white.png" alt="Respira Belleza" width="180" height="54" />
+        <p>Rinoplastia, otorrinolaringología y medicina estética con un mismo objetivo: que respires bien y te veas como tú.</p>
+      </div>
+      <div>
+        <h4>La clínica</h4>
+        <ul><li><a href="/#especialidades">Especialidades</a></li><li><a href="/#nosotros">Nosotros</a></li>
+          <li><a href="/#equipo">Equipo médico</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li></ul>
+      </div>
+      <div>
+        <h4>Pacientes</h4>
+        <ul><li><a href="/tratamientos">Tratamientos y precios</a></li><li><a href="/productos">Productos</a></li>
+          <li><a href="/recursos">Guías y presentaciones</a></li>
+          <li><a href="/mi-cuenta#reservar">Reservar cita</a></li><li><a href="/mi-cuenta">Mi cuenta</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul data-contact-list><li data-info="address"></li><li data-info="hours"></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© <span data-year></span> Respira Belleza. Tus datos se protegen conforme a la Ley N.° 29733.</span>
+      <a href="/intranet/">Acceso del personal</a>
+    </div>
+  </div>
+</footer>
+<div class="toast-area" id="toasts" aria-live="polite"></div>
+<script type="module" src="/js/sitio/tratamientos.js"></script>
+</body>
+</html>

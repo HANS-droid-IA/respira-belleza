@@ -1,0 +1,116 @@
+# =============================================================================
+#  RESPIRA BELLEZA · Configuración por defecto
+# -----------------------------------------------------------------------------
+#  NO pongas contraseñas reales aquí. Los valores propios de cada instalación
+#  (clave de la base de datos, secreto JWT, correo) van en:
+#      config/application.properties   (junto al .jar; lo crea INSTALAR.bat)
+#  o en variables de entorno (DB_PASSWORD, JWT_SECRET, ...).
+#  Spring Boot carga ese archivo automáticamente y tiene prioridad sobre este.
+# =============================================================================
+
+spring:
+  # Fotos de la web: además de las del proyecto, se sirven las descargadas en ./fotos-web/
+  # (DESCARGAR-IMAGENES.bat). Así funcionan desde IntelliJ y desde el .jar sin recompilar.
+  web:
+    resources:
+      static-locations: classpath:/static/, file:./fotos-web/
+  application:
+    name: respira-belleza
+
+  # --- PostgreSQL ---------------------------------------------------------------
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/AHOMcuenta}
+    username: ${DB_USER:respira_app}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+
+  # --- Migraciones (src/main/resources/db/migration) ----------------------------
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    table: AHOMversion            # historial de versiones de la BD (nomenclatura AHOM)
+
+  # --- Subida de historiales ------------------------------------------------------
+  servlet:
+    multipart:
+      max-file-size: 25MB         # presentaciones PPT/PPTX
+      max-request-size: 26MB
+
+  # --- Correo SMTP (opcional; vacío = el enlace se muestra en la consola) ---------
+  #   Gmail: smtp.gmail.com / 587 + "contraseña de aplicación"
+  #   Brevo: smtp-relay.brevo.com / 587 (300 correos/día gratis)
+  mail:
+    host: ${SMTP_HOST:}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USER:}
+    password: ${SMTP_PASS:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+
+server:
+  port: ${PORT:8080}
+  error:
+    whitelabel:
+      enabled: false
+  compression:
+    enabled: true
+
+# --- Parámetros propios del sistema (ver AppProperties.java) -------------------
+app:
+  url: ${APP_URL:http://localhost:8080}
+  timezone: America/Lima
+  jwt-secret: ${JWT_SECRET:}          # vacío = se genera uno al arrancar (solo desarrollo)
+  jwt-expiration: 8h
+  max-login-attempts: 4      # la cuenta se bloquea al 4.º intento fallido
+  reset-token-minutes: 15
+  uploads-dir: ${UPLOADS_DIR:./uploads}
+  demo-data: ${DEMO_DATA:true}        # true = carga usuarios/pacientes de demostración la 1.ª vez
+  initial-password: ${INITIAL_PASSWORD:Respira2026}
+  mail-from: "Respira Belleza <no-reply@respirabelleza.com>"
+
+# --- Módulo comercial (fusión EstéticaPlus · ver ComercialProperties.java) ------
+comercial:
+  nombre-empresa: "Respira Belleza · Rinoplastia y Otorrinolaringología"
+  ruc: ${COMERCIAL_RUC:}
+  igv-porcentaje: 0            # 0 = los precios ya incluyen IGV
+  descuento-porcentaje: 0      # descuento general por venta
+  dias-maximos-anulacion: 30
+  # Datos de contacto que muestra la página web (edítalos en config/application.properties)
+  direccion: ${CLINICA_DIRECCION:Lima, Perú}
+  telefono: ${CLINICA_TELEFONO:}
+  correo: ${CLINICA_CORREO:}
+  horario: "Lunes a sábado · 9:00 a 19:00"
+
+# --- Notificaciones (Abstract Factory): INTERNO = log del servidor | EMAIL = SMTP --
+notificaciones:
+  canal: ${NOTIFICACIONES_CANAL:INTERNO}      # aviso de ventas: INTERNO | EMAIL
+# Correo real (Brevo o Gmail): defina en config/application.properties
+#   spring.mail.host=smtp.gmail.com
+#   spring.mail.port=587
+#   spring.mail.username=tucorreo@gmail.com
+#   spring.mail.password=<contraseña de aplicación de 16 letras>
+#   spring.mail.properties.mail.smtp.auth=true
+#   spring.mail.properties.mail.smtp.starttls.enable=true
+#   app.mail-from=Respira Belleza <tucorreo@gmail.com>
+
+# --- Consulta de DNI (Adapter · ver ReniecProperties.java) ----------------------
+reniec:
+  proveedor: ${RENIEC_PROVEEDOR:pruebas}     # pruebas | http
+  url-template: ${RENIEC_API_URL:}
+  token: ${RENIEC_API_TOKEN:}
+  nombre-proveedor: ${RENIEC_PROVEEDOR_NOMBRE:Proveedor DNI}
+  connect-timeout-ms: 3000
+  read-timeout-ms: 5000
+  max-consultas-por-minuto: 20
+  publico: ${RENIEC_PUBLICO:false}          # true = autocompletar por DNI también en el registro web con proveedor real
+
+logging:
+  level:
+    root: INFO
+    pe.respirabelleza: INFO

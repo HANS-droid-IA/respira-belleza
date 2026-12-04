@@ -1,0 +1,31 @@
+# Render Blueprint: crea la web (Docker, plan Free) y la base PostgreSQL en un solo paso.
+# Render -> New -> Blueprint -> elige este repositorio.
+services:
+  - type: web
+    name: respira-belleza
+    runtime: docker
+    plan: free
+    healthCheckPath: /
+    envVars:
+      - key: DB_HOST
+        fromDatabase: { name: respira-db, property: host }
+      - key: DB_PORT
+        fromDatabase: { name: respira-db, property: port }
+      - key: DB_NAME
+        fromDatabase: { name: respira-db, property: database }
+      - key: DB_USER
+        fromDatabase: { name: respira-db, property: user }
+      - key: DB_PASSWORD
+        fromDatabase: { name: respira-db, property: password }
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DEMO_DATA
+        value: "true"
+      - key: APP_URL
+        value: https://respira-belleza.onrender.com
+
+databases:
+  - name: respira-db
+    plan: free
+    databaseName: AHOMcuenta
+    user: respira_app

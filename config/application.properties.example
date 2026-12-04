@@ -1,0 +1,20 @@
+# Copia este archivo como application.properties y completa los valores CAMBIAR
+spring.datasource.url=jdbc:postgresql://localhost:5432/AHOMcuenta
+spring.datasource.username=respira_app
+spring.datasource.password=CAMBIAR
+app.jwt-secret=CAMBIAR
+app.url=http://localhost:8082
+app.demo-data=true
+server.port=8082
+spring.mail.host=smtp-relay.brevo.com
+spring.mail.port=587
+spring.mail.username=CAMBIAR
+spring.mail.password=CAMBIAR
+spring.mail.properties.mail.smtp.auth=true
+spring.mail.properties.mail.smtp.starttls.enable=true
+app.mail-from=frojaslujan@gmail.com
+reniec.proveedor=http
+reniec.url-template=https://api.decolecta.com/v1/reniec/dni?numero={dni}
+reniec.token=CAMBIAR
+reniec.nombre-proveedor=RENIEC vía Decolecta
+reniec.publico=true

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mi cuenta · Reserva tu cita · Respira Belleza</title>
+  <meta name="description" content="Crea tu cuenta de paciente, reserva tu cita en línea y gestiona tus citas en Respira Belleza." />
+  <meta name="theme-color" content="#216e88" />
+  <meta property="og:title" content="Mi cuenta · Reserva tu cita · Respira Belleza" />
+  <meta property="og:description" content="Crea tu cuenta de paciente, reserva tu cita en línea y gestiona tus citas en Respira Belleza." />
+  <meta property="og:image" content="/img/logo-color.png" />
+  <link rel="preload" href="/fonts/gloock-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/css/fonts.css" />
+  <link rel="stylesheet" href="/css/sitio.css" />
+  <link rel="icon" type="image/png" href="/img/favicon.png" />
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<!-- ═════════ Cabecera común de la página web ═════════ -->
+<header class="site-header" id="site-header">
+  <div class="wrap site-header__bar">
+    <a class="brand" href="/" aria-label="Respira Belleza · Inicio"><img src="/img/logo-color.png" alt="Respira Belleza · Rinoplastia &amp; Otorrinolaringología" width="160" height="48" /></a>
+    <button class="menu-btn" type="button" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="site-nav">☰</button>
+    <nav class="site-nav" id="site-nav" aria-label="Principal">
+      <a href="/">Inicio</a>
+      <a href="/tratamientos">Tratamientos</a>
+      <a href="/productos">Productos</a>
+      <a href="/recursos">Guías</a>
+      <a href="/#equipo">Equipo</a>
+      <a href="/#contacto">Contacto</a>
+    </nav>
+    <div class="site-actions">
+      <a class="staff" href="/intranet/" title="Acceso para el personal de la clínica">Intranet</a>
+      <a class="btn btn--line btn--sm" href="/mi-cuenta" data-account-link>Mi cuenta</a>
+      <a class="btn btn--gold btn--sm" href="/mi-cuenta#reservar">Reservar cita</a>
+    </div>
+  </div>
+</header>
+<main id="contenido">
+
+<section class="page-hero">
+  <div class="wrap">
+    <span class="eyebrow">Pacientes</span>
+    <h1 id="page-title">Mi cuenta</h1>
+    <p class="lead" id="page-lead">Reserva tus citas en línea y revisa tus próximas consultas.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap">
+    <!-- Acceso / registro (sin sesión) -->
+    <div class="auth-wrap" id="auth" hidden>
+      <div class="auth-wrap__side">
+        <img src="/img/logo-white.png" alt="Respira Belleza" width="200" height="60" />
+        <div>
+          <h2>Tu salud, a un clic</h2>
+          <ul><li>Reserva con horarios reales de la clínica</li><li>Cancela hasta 2 horas antes</li><li>Tus datos cifrados y protegidos</li></ul>
+        </div>
+        <p class="small">¿Eres parte del equipo? <a class="link-btn" href="/intranet/">Entra a la intranet</a></p>
+      </div>
+      <div class="auth-wrap__main">
+        <div class="tabs" role="tablist">
+          <button class="is-active" data-tab="login" role="tab">Iniciar sesión</button>
+          <button data-tab="register" role="tab">Crear cuenta</button>
+        </div>
+        <form class="form" id="login-form" novalidate>
+          <label>Correo <input type="email" name="email" autocomplete="email" required /></label>
+          <label>Contraseña <input type="password" name="password" autocomplete="current-password" required /></label>
+          <div class="form-msg" role="alert"></div>
+          <button class="btn btn--brand btn--block" type="submit">Ingresar</button>
+          <p class="small muted"><button type="button" class="link-btn" id="forgot-btn">¿Olvidaste tu contraseña?</button> Te enviamos un código a tu correo.</p>
+          <p class="small muted">Por tu seguridad, al 4.º intento fallido la cuenta se bloquea y te llega un código al correo para desbloquearla.</p>
+        </form>
+        <form class="form form--2" id="register-form" novalidate hidden>
+          <label class="full">DNI <span class="dni-row"><input name="dni" inputmode="numeric" autocomplete="off" required maxlength="15" placeholder="Escribe tus 8 dígitos y completamos tu nombre" />
+            <button type="button" class="btn btn--line btn--sm" data-dni-random title="Asignar un DNI de prueba aleatorio">🎲 DNI aleatorio</button></span>
+            <span class="small muted" data-dni-msg></span></label>
+          <label class="full">Nombre completo <input name="full_name" autocomplete="name" required maxlength="120" /></label>
+          <label>Fecha de nacimiento <input type="date" name="birth_date" /></label>
+          <label>Correo <input type="email" name="email" autocomplete="email" required /></label>
+          <label>Celular <input name="phone" inputmode="tel" autocomplete="tel" maxlength="20" /></label>
+          <label class="full">Contraseña <input type="password" name="password" autocomplete="new-password" required placeholder="Mín. 8, con mayúscula, minúscula y número" /></label>
+          <label class="full small"><span><input type="checkbox" name="consent" required /> Acepto el tratamiento de mis datos personales para la gestión de mis citas (Ley N.° 29733).</span></label>
+          <div class="form-msg full" role="alert"></div>
+          <button class="btn btn--gold btn--block full" type="submit">Crear mi cuenta</button>
+          <p class="small muted full">¿Ya eres paciente de la clínica? Usa el mismo correo que registraste en recepción para ver tu historial de citas.</p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Portal (con sesión) -->
+    <div class="portal" id="portal" hidden>
+      <aside class="card portal__side">
+        <div class="portal__who"><div class="avatar" id="me-avatar"></div><div><b id="me-name"></b><div class="small muted" id="me-email"></div></div></div>
+        <nav class="portal__nav">
+          <button data-view="reservar" class="is-active">📅 Reservar cita</button>
+          <button data-view="citas">🗂️ Mis citas</button>
+          <button data-view="avisos">🔔 Mis avisos</button>
+          <button data-view="datos">👤 Mis datos</button>
+          <button data-logout>↩ Cerrar sesión</button>
+        </nav>
+      </aside>
+      <div class="card" id="portal-view"></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═════════ Pie común ═════════ -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="site-footer__grid">
+      <div>
+        <img src="/img/logo-white.png" alt="Respira Belleza" width="180" height="54" />
+        <p>Rinoplastia, otorrinolaringología y medicina estética con un mismo objetivo: que respires bien y te veas como tú.</p>
+      </div>
+      <div>
+        <h4>La clínica</h4>
+        <ul><li><a href="/#especialidades">Especialidades</a></li><li><a href="/#nosotros">Nosotros</a></li>
+          <li><a href="/#equipo">Equipo médico</a></li><li><a href="/#preguntas">Preguntas frecuentes</a></li></ul>
+      </div>
+      <div>
+        <h4>Pacientes</h4>
+        <ul><li><a href="/tratamientos">Tratamientos y precios</a></li><li><a href="/productos">Productos</a></li>
+          <li><a href="/recursos">Guías y presentaciones</a></li>
+          <li><a href="/mi-cuenta#reservar">Reservar cita</a></li><li><a href="/mi-cuenta">Mi cuenta</a></li></ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul data-contact-list><li data-info="address"></li><li data-info="hours"></li></ul>
+      </div>
+    </div>
+    <div class="site-footer__legal">
+      <span>© <span data-year></span> Respira Belleza. Tus datos se protegen conforme a la Ley N.° 29733.</span>
+      <a href="/intranet/">Acceso del personal</a>
+    </div>
+  </div>
+</footer>
+<div class="toast-area" id="toasts" aria-live="polite"></div>
+<script type="module" src="/js/sitio/cuenta.js"></script>
+</body>
+</html>

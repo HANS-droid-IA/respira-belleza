@@ -1,0 +1,18 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Respira Belleza" type="SpringBootApplicationConfigurationType" factoryName="Spring Boot">
+    <option name="MAIN_CLASS_NAME" value="pe.respirabelleza.RespiraBellezaApplication" />
+    <module name="respira-belleza" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+  <configuration default="false" name="Respira Belleza (Application)" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="pe.respirabelleza.RespiraBellezaApplication" />
+    <module name="respira-belleza" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

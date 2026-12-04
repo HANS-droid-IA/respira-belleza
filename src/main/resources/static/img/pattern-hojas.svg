@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 600">
+  <!-- Patrón decorativo propio para el menú lateral: hojas en línea fina -->
+  <g fill="none" stroke="#ffffff" stroke-opacity=".07" stroke-width="1.5">
+    <path d="M150 20c70 30 110 110 100 200-50-25-95-90-100-200z"/>
+    <path d="M125 35c45 65 65 140 55 220"/>
+    <path d="M30 330c60 20 100 85 95 160-45-15-85-70-95-160z"/>
+    <path d="M10 345c35 55 50 115 45 180"/>
+    <path d="M-20 560c80-45 150-45 210 0s120 40 160 10"/>
+    <path d="M-20 590c80-45 150-45 210 0s120 40 160 10"/>
+  </g>
+</svg>

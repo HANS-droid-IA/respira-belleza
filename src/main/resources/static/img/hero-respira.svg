@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" preserveAspectRatio="xMidYMid slice">
+  <!-- Ilustración propia "Respira": flujo de aire + hojas inspiradas en la R del logo -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a7f9a"/>
+      <stop offset=".55" stop-color="#1d6178"/>
+      <stop offset="1" stop-color="#123f4f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".2" r=".55">
+      <stop offset="0" stop-color="#fab756" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#fab756" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".04"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fab756"/>
+      <stop offset="1" stop-color="#f59e2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+
+  <!-- Hojas grandes (eco de los trazos de la R) -->
+  <g fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2">
+    <path d="M520 40c140 60 250 210 230 380-90-40-190-150-230-380z" fill="url(#leaf)"/>
+    <path d="M470 70c90 120 140 260 120 420"/>
+    <path d="M440 90c70 140 95 290 70 440"/>
+    <path d="M610 520c120 40 190 150 170 290-80-30-150-120-170-290z" fill="url(#leaf)"/>
+  </g>
+
+  <!-- Corrientes de aire / respiración -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-20 600c120-70 230-70 330 0s210 70 330 0 180-50 200-40" stroke="#fff" stroke-opacity=".22" stroke-width="2.5"/>
+    <path d="M-20 650c120-70 230-70 330 0s210 70 330 0 180-50 200-40" stroke="#fff" stroke-opacity=".14" stroke-width="2"/>
+    <path d="M-20 700c120-70 230-70 330 0s210 70 330 0 180-50 200-40" stroke="#fff" stroke-opacity=".08" stroke-width="1.5"/>
+    <path d="M-20 560c140-90 260-60 340 0" stroke="url(#gold)" stroke-opacity=".9" stroke-width="3"/>
+  </g>
+
+  <!-- Partículas -->
+  <g fill="#fff">
+    <circle cx="140" cy="210" r="3" opacity=".35"/>
+    <circle cx="210" cy="150" r="2" opacity=".25"/>
+    <circle cx="330" cy="250" r="2.5" opacity=".3"/>
+    <circle cx="90" cy="380" r="2" opacity=".2"/>
+    <circle cx="700" cy="560" r="3" opacity=".3"/>
+    <circle cx="380" cy="470" r="2" opacity=".2"/>
+  </g>
+  <g fill="#fab756">
+    <circle cx="660" cy="110" r="4" opacity=".7"/>
+    <circle cx="250" cy="330" r="2.5" opacity=".6"/>
+  </g>
+</svg>

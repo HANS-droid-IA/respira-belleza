@@ -1,0 +1,11 @@
+target/
+uploads/
+logs/
+fotos-web/
+build.log
+build.err
+config/application.properties
+config/postgres-admin.txt
+config/java.txt
+.idea/
+*.iml
