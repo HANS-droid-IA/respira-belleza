@@ -1,4 +1,4 @@
-# Render Blueprint: crea la web (Docker, plan Free) y la base PostgreSQL en un solo paso.
+﻿# Render Blueprint: crea la web (Docker, plan Free) y la base PostgreSQL en un solo paso.
 # Render -> New -> Blueprint -> elige este repositorio.
 services:
   - type: web
@@ -27,5 +27,5 @@ services:
 databases:
   - name: respira-db
     plan: free
-    databaseName: AHOMcuenta
+    databaseName: ahomcuenta
     user: respira_app
