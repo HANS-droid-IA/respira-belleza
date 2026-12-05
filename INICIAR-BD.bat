@@ -6,6 +6,6 @@ if %errorlevel%==0 (
   echo La base de datos ya esta encendida.
 ) else (
   start "" /b "C:\Program Files\PostgreSQL\18\bin\pg_ctl.exe" -D "%LOCALAPPDATA%\RespiraBelleza\pgdata" -o "-p 5433" -l "%LOCALAPPDATA%\RespiraBelleza\pg.log" start
-  timeout /t 3 >nul
+  ping -n 5 127.0.0.1 >nul
   echo Base de datos encendida en el puerto 5433.
 )
