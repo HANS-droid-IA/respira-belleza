@@ -63,6 +63,7 @@ public class DocumentsDemoLoader implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        restoreMissingBundledFiles();
         if (!props.demoData() || repo.count() > 0) return;
         Long gerente = jdbc.sql("SELECT id FROM \"AHOMcuenta\" WHERE username = 'gerente'").query(Long.class).optional().orElse(null);
         int n = 0;
@@ -81,5 +82,34 @@ public class DocumentsDemoLoader implements ApplicationRunner {
             }
         }
         if (n > 0) log.info("Biblioteca: {} presentaciones/documentos de demostración cargados", n);
+    }
+
+    /**
+     * En hostings con disco temporal (p. ej. Render Free) la carpeta de adjuntos se vacía en cada
+     * despliegue, pero la base de datos conserva los registros. Los documentos que vienen dentro
+     * de la aplicación (demo-docs/ y clinical-forms/) se vuelven a copiar con su mismo nombre guardado.
+     */
+    private void restoreMissingBundledFiles() {
+        List<String[]> rows = jdbc.sql("SELECT file_path, file_name FROM \"AHOMdocumento\"")
+                .query((rs, i) -> new String[] {rs.getString(1), rs.getString(2)}).list();
+        int restored = 0;
+        for (String[] r : rows) {
+            if (r[0] == null || r[1] == null) continue;
+            try {
+                if (Files.exists(files.resolve(r[0]))) continue;
+                for (String folder : List.of("demo-docs/", "clinical-forms/")) {
+                    ClassPathResource res = new ClassPathResource(folder + r[1]);
+                    if (!res.exists()) continue;
+                    try (InputStream in = res.getInputStream()) {
+                        Files.copy(in, files.resolve(r[0]), StandardCopyOption.REPLACE_EXISTING);
+                    }
+                    restored++;
+                    break;
+                }
+            } catch (Exception e) {
+                log.warn("No se pudo restaurar el documento {}: {}", r[1], e.getMessage());
+            }
+        }
+        if (restored > 0) log.info("Biblioteca: {} documentos incluidos en la aplicación restaurados", restored);
     }
 }
